@@ -4,16 +4,21 @@
 // Phase 8: Web Interface Integration
 // ============================================================
 
-$DB_HOST = "sql313.byetcluster.com";   // your real InfinityFree MySQL hostname
-$DB_USER = "if0_42449238";             // your real InfinityFree MySQL username
-$DB_PASS = "PUT_YOUR_CPANEL_PASSWORD_HERE";
-$DB_NAME = "if0_42449238_gilead";      // your real InfinityFree database name
+$DB_HOST = getenv('DB_HOST') ?: 'localhost';
+$DB_USER = getenv('DB_USER') ?: 'root';
+$DB_PASS = getenv('DB_PASS') ?: '';
+$DB_NAME = getenv('DB_NAME') ?: 'gilead';
+$DB_PORT = getenv('DB_PORT') ?: 3307;
 
-mysqli_report(MYSQLI_REPORT_OFF); // avoid uncaught exceptions on connect failure; use connect_error below instead
+$conn = @new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME, $DB_PORT);
 
-$conn = new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME);
+mysqli_report(MYSQLI_REPORT_OFF);
+
+
+$dbError = null;
 
 if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+    $dbError = 'Database connection failed: ' . $conn->connect_error;
+    $conn = null;
 }
 ?>

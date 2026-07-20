@@ -63,6 +63,15 @@ CREATE TABLE Staff (
     CONSTRAINT chk_position CHECK (Position IN ('Pharmacist','Cashier','Manager'))
 );
 
+CREATE TABLE Users (
+    UserID          INT AUTO_INCREMENT PRIMARY KEY,
+    FullName        VARCHAR(100) NOT NULL,
+    Username        VARCHAR(50) NOT NULL UNIQUE,
+    PasswordHash    VARCHAR(255) NOT NULL,
+    Role            VARCHAR(30) NOT NULL DEFAULT 'Admin',
+    CreatedAt       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE Sales (
     SaleID          INT AUTO_INCREMENT PRIMARY KEY,
     CustomerID      INT NULL,
@@ -121,6 +130,9 @@ INSERT INTO Staff (FirstName, LastName, Position, Phone, Email, HireDate) VALUES
 ('Efua', 'Darko', 'Pharmacist', '0244112233', 'efua.darko@gileadpharmacy.com', '2022-06-01'),
 ('Kofi', 'Mensah', 'Cashier', '0209871234', 'kofi.mensah@gileadpharmacy.com', '2023-02-15'),
 ('Adjoa', 'Boateng', 'Manager', '0551122334', 'adjoa.boateng@gileadpharmacy.com', '2021-11-10');
+
+INSERT INTO Users (FullName, Username, PasswordHash, Role) VALUES
+('System Administrator', 'admin', '$2y$10$AmMNeESslocVjCH54dG6/.ErwL3pVXnVy0MogfS22GRcXwl7e.Qye', 'Admin');
 
 INSERT INTO Sales (CustomerID, StaffID, SaleDate, TotalAmount) VALUES
 (1, 2, '2026-07-10 09:30:00', 17.50),
